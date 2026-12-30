@@ -1,10 +1,10 @@
+![Kartonka](screenshot.png)
+
 # Kartonka 📦
 
 **Kartonka** is a free, browser-based online packaging designer. It generates custom box dielines from your exact dimensions, visualizes 3D folding in real time, lets you customize faces with text and images, and exports print-ready files in **SVG**, **PDF**, or **DXF**.
 
 🔒 **100% Private:** Everything runs locally in your browser. Your files, dimensions, and images are never uploaded to any server.
-
-![Kartonka](screenshot.jpg)
 
 ---
 
