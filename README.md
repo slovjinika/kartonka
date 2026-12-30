@@ -4,6 +4,8 @@
 
 🔒 **100% Private:** Everything runs locally in your browser. Your files, dimensions, and images are never uploaded to any server.
 
+![Kartonka](screenshot.jpg)
+
 ---
 
 ## ✨ Features
