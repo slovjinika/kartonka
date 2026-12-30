@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<!-- Kartonka. MIT License. (c) 2026 slovjinika. https://github.com/slovjinika/kartonka -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kartonka — онлайн конструктор упаковки: розгортка коробки в SVG, PDF, DXF</title>
+<meta name="description" content="Безкоштовний конструктор коробок: введіть розміри, отримайте розгортку (викрійку) упаковки, перегляньте 3D-складання, додайте логотип і текст, збережіть SVG, PDF або DXF.">
+<meta name="keywords" content="розгортка коробки, конструктор упаковки, викрійка коробки, шаблон коробки, dieline, FEFCO 0201, DXF, SVG, PDF">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f2f2f7">
+<link rel="canonical" href="https://slovjinika.github.io/kartonka/">
+<link rel="alternate" hreflang="uk" href="https://slovjinika.github.io/kartonka/">
+<link rel="alternate" hreflang="en" href="https://slovjinika.github.io/kartonka/?lang=en">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="Kartonka">
+<meta property="og:title" content="Kartonka — конструктор розгорток упаковки">
+<meta property="og:description" content="Розміри → викрійка коробки, 3D-перегляд, експорт SVG, PDF, DXF.">
+<meta property="og:url" content="https://slovjinika.github.io/kartonka/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Kartonka","url":"https://slovjinika.github.io/kartonka/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":"uk","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"}}</script>
+<style>
+:root{color-scheme:light;--ink:#1c1c1e;--mut:#6c6c70;--acc:#c75800;--tint:#ff950024;--fill:#7676801f;--bg:#f2f2f7}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;padding:0 16px 16px}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px}
+.logo{font-size:30px;font-weight:700;letter-spacing:-.5px}h1{font-size:15px;font-weight:400;color:var(--mut);margin:0 auto 0 4px}
+aside,.card{background:#fff;border-radius:16px;padding:14px;min-width:0}aside{display:flex;flex-direction:column;gap:12px;align-self:start}
+label,small,.seo{color:var(--mut);font-size:13px}aside label{display:block}
+input,select,button{font:inherit;color:var(--ink);border:0;border-radius:10px;background:var(--fill);padding:7px 12px;min-height:38px;max-width:100%}
+select{appearance:none;-webkit-appearance:none;padding-right:30px;background:var(--fill) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23c75800' stroke-width='2'/></svg>") right 10px center/12px no-repeat}
+select,aside label input{width:100%}
+button{cursor:pointer;background:var(--tint);color:var(--acc);font-weight:600}button:active{opacity:.5}button:disabled{opacity:.3;cursor:default}
+header>button{background:none}.pri{background:var(--acc);color:#fff}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{accent-color:var(--acc);background:none;padding:0}input[type=color]{width:44px;padding:4px}
+.sw{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #0002}
+.dims{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bar,.exp{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.tabs{display:none;background:var(--fill);padding:2px;border-radius:10px;gap:2px}
+.tabs button{flex:1;background:none;color:var(--ink);min-height:34px}.tabs [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #0002}
+#v2,#v3{height:calc(100vh - 260px);min-height:340px;margin:10px 0;overflow:hidden;touch-action:none;border-radius:12px;background:#f9f9fb radial-gradient(#d1d1d6 1px,#0000 1px) 0 0/20px 20px}
+#v3{cursor:grab}#v2 svg{width:100%;height:100%;display:block}
+#v2 path{vector-effect:non-scaling-stroke;stroke-width:1.3px}#v2 polygon{cursor:pointer}[data-i]{cursor:move}
+#v2 .ov{fill:none;stroke:var(--acc);stroke-width:2.5px;stroke-dasharray:6 4;vector-effect:non-scaling-stroke;pointer-events:none}
+#txt{flex:1 1 140px}#size{flex:1 1 100px}#fold{width:100%}.anim label{flex:1}.anim input{width:100%}#step{flex:1;text-align:center;font-size:13px}
+.seo{grid-column:1/-1;margin:0}
+dialog{border:0;border-radius:18px;padding:0;width:460px;max-width:calc(100% - 24px);color:var(--ink);line-height:1.5}dialog>div{padding:22px}
+dialog::backdrop{background:#0006}dialog h2{margin:0;font-size:24px}dialog a{color:var(--acc)}dialog .pri{width:100%;min-height:46px}
+@media(max-width:1150px){main{grid-template-columns:minmax(0,1fr)}#v2,#v3{height:52vh}}
+@media(max-width:760px){
+body{display:flex;flex-direction:column;gap:10px;padding:0 0 86px}
+header{order:-2;gap:2px;padding:env(safe-area-inset-top) 14px 0}h1,#abt span{display:none}.logo{margin-right:auto}header>button{padding:6px 8px;min-width:40px}
+.exp{position:fixed;inset:auto 0 0;z-index:3;background:#f9f9f9d9;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid #c6c6c8;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}.exp button{flex:1}
+main{display:block;position:sticky;top:0;order:-1;z-index:2;background:var(--bg);padding:6px 10px}
+.tabs{display:flex;margin-bottom:8px}.card{padding:10px}
+[data-v="3"] .c2,[data-v="2"] .c3{display:none}
+#v2,#v3{height:32vh;height:32svh;min-height:190px;margin:8px 0}#v3{height:30svh}
+.c2 small{display:none}input,select,button{font-size:16px;min-height:44px}.tabs button{min-height:36px}aside{margin:0 10px}.seo{padding:0 16px}
+dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:18px 18px 0 0}dialog>div{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) and (max-height:560px){main{position:static}}
+</style>
+</head>
+<body>
+<header><b class="logo">Kartonka</b><h1 data-t>Конструктор розгорток упаковки</h1><button id="undo" title="Ctrl+Z">↶ <span data-t>Відмінити</span></button><button id="abt" aria-label="About">ⓘ <span data-t>Про сайт</span></button><button id="lang" aria-label="Language">EN</button>
+<div class="exp"><span data-t>Зберегти</span><button id="xp" class="pri">PDF</button><button id="xs">SVG</button><button id="xd">DXF</button></div></header>
+<aside>
+<label><span data-t>Готові розміри</span><select id="np"><option value="" data-t>Свої розміри</option></select></label>
+<label><span data-t>Шаблон</span><select id="tpl"></select></label>
+<div class="dims"><label><span data-t>Довжина</span><input id="L" type="number" value="100" min="20" step="1"></label><label><span data-t>Ширина</span><input id="W" type="number" value="60" min="15" step="1"></label><label><span data-t>Висота</span><input id="H" type="number" value="140" min="15" step="1"></label><label><span data-t>Картон</span><input id="Th" type="number" value="0.5" min="0" step="0.1"></label></div>
+<small data-t>Внутрішні розміри й товщина картону, мм</small>
+<div class="bar"><span data-t>Колір</span><button class="sw" data-c="#ffffff" style="--c:#ffffff" aria-label="#ffffff"></button><button class="sw" data-c="#f3eadb" style="--c:#f3eadb" aria-label="#f3eadb"></button><button class="sw" data-c="#d9ab6c" style="--c:#d9ab6c" aria-label="#d9ab6c"></button><input id="col" type="color" value="#f3eadb"></div>
+<b id="info"></b>
+<small data-t>Червоні лінії — різ, сині пунктирні — біговка. Експорт 1:1.</small>
+</aside>
+<main id="stage" data-v="2">
+<div class="tabs"><button id="t2" aria-pressed="true" data-t>Розгортка</button><button id="t3" aria-pressed="false">3D</button></div>
+<section class="card c2">
+<div class="bar"><button id="addT" class="pri" data-t>+ Текст</button><button id="addI" class="pri" data-t>+ Зображення</button><b id="fname"></b><input id="file" type="file" accept="image/*" hidden></div>
+<div id="v2"></div>
+<div id="ed" class="bar" hidden><input id="txt" type="text" aria-label="Text"><input id="size" type="range" min="3" max="700" aria-label="Size"><input id="icol" type="color" aria-label="Color"><button id="rot">↻ 90°</button><button id="del" data-t>Видалити</button></div>
+<small data-t>Натисніть грань, щоб вибрати. Двічі — напис. Фото можна перетягнути сюди.</small>
+</section>
+<section class="card c3"><div id="v3" aria-label="3D"></div>
+<div class="bar anim"><button id="prev" aria-label="Previous step">‹</button><b id="step" aria-live="polite"></b><button id="next" class="pri" aria-label="Next step">›</button><input id="fold" type="range" min="0" max="6" step="0.01" value="6" aria-label="Fold"><label><span data-t>Відкрити кришку</span><input id="open" type="range" max="100" value="0"></label><button id="play" data-t>Показати складання</button></div>
+</section>
+</main>
+<p class="seo" data-t>Розгортка коробки онлайн за вашими розмірами. Перед тиражем виріжте пробний зразок. Дані не залишають ваш браузер.</p>
+<dialog id="about"><div>
+<h2 data-t>Про сайт</h2>
+<p data-t>Kartonka — безкоштовний онлайн-конструктор упаковки. Він будує розгортку коробки за вашими розмірами, показує складання в 3D, дає додати написи й зображення та зберегти SVG, PDF або DXF.</p>
+<p data-t>Усе працює у вашому браузері: файли та зображення нікуди не надсилаються.</p>
+<p><span data-t>Ліцензія</span>: <a href="https://github.com/slovjinika/kartonka/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> © 2026 slovjinika. 3D: three.js (MIT).</p>
+<p><a href="https://github.com/slovjinika/kartonka" target="_blank" rel="noopener" data-t>Репозиторій на GitHub</a></p>
+<form method="dialog"><button class="pri" data-t>Готово</button></form>
+</div></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let P=[],items=[],sel=null,B;
+
+// панель: x,y — початок лінії згину, w — її довжина, h — виліт, d — напрям, c — скіс
+function add(n,par,x,y,w,h,d,c=0,s=0,z=0,o=0){
+ const pts=d=='u'?[[x,y],[x+c,y-h],[x+w-c,y-h],[x+w,y]]
+ :d=='d'?[[x,y],[x+w,y],[x+w-c,y+h],[x+c,y+h]]
+ :d=='l'?[[x,y],[x-h,y+c],[x-h,y+w-c],[x,y+w]]
+ :[[x,y],[x+h,y+c],[x+h,y+w-c],[x,y+w]];
+ const hg='ud'.includes(d)?[[x,y],[x+w,y]]:[[x,y],[x,y+w]];
+ const ux=d=='u'||d=='d'?1:0,uy=1-ux;
+ const cx=pts.reduce((t,p)=>t+p[0],0)/4-x,cy=pts.reduce((t,p)=>t+p[1],0)/4-y;
+ return P.push({n,par,pts,h:hg,ux,uy,sg:ux*cy-uy*cx>0?-1:1,s,z,o})-1;
+}
+const root=(n,a,b)=>P.push({n,par:-1,pts:[[0,0],[a,0],[a,b],[0,b]],z:0})-1;
+function strip(a,b,c){
+ root('Передня',a,c);
+ const R=add('Бік правий',0,a,0,c,b,'r'),K=add('Задня',R,a+b,0,c,a,'r'),Lf=add('Бік лівий',K,2*a+b,0,c,b,'r');
+ add('Клейовий клапан',0,0,0,c,Math.min(20,Math.max(8,b*.4)),'l',5,0,1.2);
+ return[0,R,K,Lf];
+}
+function tuck(a,b,c,rev){
+ const S=strip(a,b,c),t=Math.min(18,b*.6),d=Math.max(5,Math.min(b*.8,a/2-1));
+ const lid=(n,p,x,y,dir)=>{const l=add(n,p,x,y,a,b,dir,0,2,0,dir=='u');add(n+': язичок',l,x,dir=='u'?y-b:y+b,a,t,dir,t*.6,2,1)};
+ lid('Кришка',S[2],a+b,0,'u');
+ rev?lid('Дно',0,0,c,'d'):lid('Дно',S[2],a+b,c,'d');
+ for(const[i,x]of[[S[1],a],[S[3],2*a+b]]){add('Пиловий клапан',i,x,0,b,d,'u',b*.12,1,1);add('Пиловий клапан дна',i,x,c,b,d,'d',b*.12,1,1)}
+}
+function tray(a,b,c){
+ root('Дно',a,b);
+ const back=add('Задня стінка',0,0,0,a,c,'u',0,1);
+ add('Передня стінка',0,0,b,a,c,'d',0,1);
+ const l=add('Ліва стінка',0,0,0,b,c,'l'),r=add('Права стінка',0,a,0,b,c,'r'),t=Math.min(c,a*.35);
+ for(const[i,x]of[[l,-c],[r,a]]){add('Замок',i,x,0,c,t,'u',t*.2,1,1);add('Замок',i,x,b,c,t,'d',t*.2,1,1)}
+ return back;
+}
+const T={
+ tuck:['Пенал, клапани з одного боку',(a,b,c)=>tuck(a,b,c,0)],
+ rev:['Пенал, реверсивні клапани',(a,b,c)=>tuck(a,b,c,1)],
+ fefco:['Транспортна коробка FEFCO 0201',(a,b,c)=>{
+  const S=strip(a,b,c),xs=[0,a,a+b,2*a+b];
+  S.forEach((p,i)=>{const w=i%2?b:a,s=i%2?1:2,z=i%2?1.2:0;
+   add('Клапан верхній '+(i+1),p,xs[i],0,w,b/2,'u',0,s,z,1);add('Клапан нижній '+(i+1),p,xs[i],c,w,b/2,'d',0,s,z)})}],
+ tray:['Лоток самозбірний',tray],
+ lid:['Самозбірна з кришкою (тип 0427)',(a,b,c)=>{
+  root('Дно',a,b);
+  const t=Math.max(3,2*$('Th').value),f=Math.min(c*1.5,b*.35);
+  const back=add('Задня стінка',0,0,0,a,c,'u');add('Передня стінка',0,0,b,a,c,'d');
+  for(const[i,y]of[[back,-c],[back+1,b]]){add('Кутовий клапан',i,0,y,c,f,'l',0,0,1);add('Кутовий клапан',i,a,y,c,f,'r',0,0,1)}
+  for(const[d,x,k]of[['l',0,-1],['r',a,1]]){
+   const w=add('Бокова стінка',0,x,0,b,c,d,0,1),u=add('Загин',w,x+k*c,0,b,t,d,0,2);
+   add('Внутрішня стінка',u,x+k*(c+t),0,b,c-1,d,0,2)}
+  const l=add('Кришка',back,0,-c,a,b,'u',0,2,0,1);
+  add('Клапан кришки',l,0,-c-b,a,c*.9,'u',c*.15,2,1);
+  add('Бік кришки',l,0,-c-b,b,c*.8,'l',c*.2,2,t+1);add('Бік кришки',l,a,-c-b,b,c*.8,'r',c*.2,2,t+1)}],
+ sleeve:['Шубер (обичайка)',strip]
+};
+
+// лінії різу = контури панелей мінус лінії згину
+function lines(){
+ const G={},C={};
+ const put=(M,a,b)=>{let x=b[0]-a[0],y=b[1]-a[1],n=Math.hypot(x,y);if(n<.01)return;x/=n;y/=n;
+  if(x<-1e-6||Math.abs(x)<1e-6&&y<0){x=-x;y=-y}
+  const o=a[0]*y-a[1]*x,t=p=>p[0]*x+p[1]*y;
+  (M[[x.toFixed(4),y.toFixed(4),o.toFixed(2)]]??={x,y,o,v:[]}).v.push([t(a),t(b)].sort((m,n)=>m-n))};
+ P.forEach(p=>{p.pts.forEach((a,i)=>put(G,a,p.pts[(i+1)%4]));if(p.h)put(C,...p.h)});
+ const union=v=>v.sort((a,b)=>a[0]-b[0]).reduce((r,[a,b])=>{const l=r[r.length-1];l&&a<=l[1]+.01?l[1]=Math.max(l[1],b):r.push([a,b]);return r},[]);
+ const seg=(g,[a,b])=>[a*g.x+g.o*g.y,a*g.y-g.o*g.x,b*g.x+g.o*g.y,b*g.y-g.o*g.x].map(v=>+v.toFixed(3));
+ const cut=[],crease=[];
+ for(const k in G){let s=union(G[k].v);
+  for(const[c,d]of union(C[k]?.v||[]))s=s.flatMap(([a,b])=>d<=a||c>=b?[[a,b]]:[[a,c],[d,b]].filter(([m,n])=>n-m>.01));
+  s.forEach(i=>cut.push(seg(G[k],i)))}
+ for(const k in C)union(C[k].v).forEach(i=>crease.push(seg(C[k],i)));
+ return{cut,crease};
+}
+function bounds(){const x=P.flatMap(p=>p.pts.map(q=>q[0])),y=P.flatMap(p=>p.pts.map(q=>q[1]));
+ const X=Math.min(...x)-5,Y=Math.min(...y)-5;return{x:X,y:Y,w:Math.max(...x)+5-X,h:Math.max(...y)+5-Y}}
+function pos(it){const p=P[it.f].pts,x=p.map(q=>q[0]),y=p.map(q=>q[1]),X=Math.min(...x),Y=Math.min(...y);
+ return{x:X+it.u*(Math.max(...x)-X),y:Y+it.v*(Math.max(...y)-Y),X,Y,w:Math.max(...x)-X,h:Math.max(...y)-Y}}
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+
+function svg(){
+ const{x,y,w,h}=B,{cut,crease}=lines(),col=$('col').value;
+ const L=(a,c,d)=>`<path fill="none" stroke="${c}" stroke-width=".5" ${d} d="${a.map(s=>`M${s[0]} ${s[1]}L${s[2]} ${s[3]}`).join('')}"/>`;
+ return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="${x} ${y} ${w} ${h}"><g id="print">`
+ +P.map(p=>`<polygon data-f="${P.indexOf(p)}" points="${p.pts.join(' ')}" fill="${col}"/>`).join('')
+ +items.map((it,i)=>{const q=pos(it),tr=`data-i="${i}" transform="rotate(${it.r} ${q.x} ${q.y})"`;
+  return it.img?`<image ${tr} href="${it.img.src}" x="${q.x-it.s/2}" y="${q.y-it.s*it.k/2}" width="${it.s}" height="${it.s*it.k}"/>`
+  :`<text ${tr} x="${q.x}" y="${q.y}" font-family="Arial" font-size="${it.s}" fill="${it.c}" text-anchor="middle" dominant-baseline="central">${esc(it.t)}</text>`}).join('')
+ +`</g><g id="cut">${L(cut,'#e3001b','')}</g><g id="crease">${L(crease,'#0064ff','stroke-dasharray="3 2"')}</g></svg>`;
+}
+// растр друку для 3D і PDF
+function paint(max){
+ const k=Math.min(8,max/Math.max(B.w,B.h)),cv=document.createElement('canvas');
+ cv.width=Math.round(B.w*k);cv.height=Math.round(B.h*k);
+ const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,cv.width,cv.height);
+ g.setTransform(k,0,0,k,-B.x*k,-B.y*k);g.fillStyle=$('col').value;
+ P.forEach(p=>{g.beginPath();p.pts.forEach(q=>g.lineTo(...q));g.fill()});
+ items.forEach(it=>{const q=pos(it);g.save();g.translate(q.x,q.y);g.rotate(it.r*Math.PI/180);
+  if(it.img)g.drawImage(it.img,-it.s/2,-it.s*it.k/2,it.s,it.s*it.k);
+  else{g.fillStyle=it.c;g.font=it.s+'px Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(it.t,0,0)}
+  g.restore()});
+ return cv;
+}
+
+// 3D
+let ren,scene,cam,piv,box,tex,meshes=[],zoom=1;
+if(window.THREE){
+ ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));$('v3').append(ren.domElement);
+ scene=new THREE.Scene();cam=new THREE.PerspectiveCamera(35,1,10,50000);
+ const dl=new THREE.DirectionalLight(0xffffff,.35);dl.position.set(1,2,3);
+ scene.add(new THREE.AmbientLight(0xffffff,.75),dl);
+ piv=new THREE.Group();box=new THREE.Group();piv.add(box);scene.add(piv);piv.rotation.set(.35,-.6,0);
+}else $('v3').textContent='3D недоступне: не завантажилась бібліотека three.js.';
+
+function point(i,x,y){
+ let q=[x,y,-P[i].z];const t=+$('fold').value,open=$('open').value/100;
+ for(let p=P[i];p.par>=0;p=P[p.par]){
+  const k=Math.max(0,Math.min(1,t-p.st));
+  const a=p.sg*Math.PI/2*k*(p.o?1-open:1),c=Math.cos(a),s=Math.sin(a),[hx,hy]=p.h[0],{ux,uy}=p;
+  const vx=q[0]-hx,vy=q[1]-hy,vz=q[2],m=(ux*vx+uy*vy)*(1-c);
+  q=[hx+vx*c+uy*vz*s+ux*m,hy+vy*c-ux*vz*s+uy*m,vz*c+(ux*vy-uy*vx)*s];
+ }
+ return[q[0],-q[1],q[2]];
+}
+function shape(){
+ if(!ren)return;
+ const v=+$('fold').value,cur=Math.ceil(v-.005);stepText(cur);
+ meshes.forEach((m,i)=>{
+  m.f.color.set(v<ST.length&&P[i].st==cur-1?0xffa040:0xffffff);
+  const a=m.g.attributes.position;
+  m.v.forEach((q,j)=>a.setXYZ(j,...point(i,...q)));a.needsUpdate=true;
+  m.g.computeVertexNormals();m.g.computeBoundingSphere();
+  m.e.setFromPoints(P[i].pts.map(q=>new THREE.Vector3(...point(i,...q))));
+ });
+ const b=new THREE.Box3();meshes.forEach(m=>{m.g.computeBoundingBox();b.union(m.g.boundingBox)});
+ b.getCenter(box.position).negate();
+ cam.position.z=b.getSize(new THREE.Vector3()).length()*1.8*zoom/Math.min(1,cam.aspect);
+}
+function build3(){
+ if(!ren)return;
+ box.children.slice().forEach(o=>{box.remove(o);o.geometry.dispose();o.material.dispose()});
+ tex&&tex.dispose();tex=new THREE.CanvasTexture(paint(2048));
+ meshes=P.map(p=>{
+  const c=p.pts.map(q=>new THREE.Vector2(q[0],-q[1])),v=[];
+  THREE.ShapeUtils.triangulateShape(c,[]).forEach(([i,j,k])=>{
+   const a=c[i],b=c[j],d=c[k];
+   if((b.x-a.x)*(d.y-a.y)-(b.y-a.y)*(d.x-a.x)<0)[j,k]=[k,j];
+   v.push(p.pts[i],p.pts[j],p.pts[k])});
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(v.length*3,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(v.flatMap(q=>[(q[0]-B.x)/B.w,1-(q[1]-B.y)/B.h]),2));
+  const e=new THREE.BufferGeometry();
+  const f=new THREE.MeshLambertMaterial({map:tex});
+  box.add(new THREE.Mesh(g,f),
+   new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xb9854f,side:THREE.BackSide})),
+   new THREE.LineLoop(e,new THREE.LineBasicMaterial({color:0x6b5a45})));
+  return{g,e,v,f};
+ });
+ shape();
+}
+function loop(){
+ const e=$('v3'),w=e.clientWidth,h=e.clientHeight;
+ if(!w){requestAnimationFrame(loop);return}
+ const s=ren.getSize(new THREE.Vector2());
+ if(s.x!=w||s.y!=h){ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();shape()}
+ ren.render(scene,cam);requestAnimationFrame(loop);
+}
+
+function draw(){$('v2').innerHTML=svg();const g=$('v2').firstChild,it=items[sel],el=g.querySelector(it?`[data-i="${sel}"]`:`[data-f="${face}"]`);if(!el)return;
+ let r=el.cloneNode();if(it){r=document.createElementNS(g.namespaceURI,'rect');const b=el.getBBox();for(const k of['x','y','width','height'])r.setAttribute(k,b[k]);r.setAttribute('transform',el.getAttribute('transform'))}
+ r.setAttribute('class','ov');g.append(r)}
+function refresh(){draw();build3();panel()}
+const WS=[['Зведіть стінки',/^(Бік |Задня)/],['Приклейте клейовий клапан',/^Клей/]];
+const TS=[...WS,['Загніть пилові клапани дна',/клапан дна/],['Закрийте дно',/^Дно/],['Загніть верхні пилові клапани',/^Пиловий клапан$/],['Закрийте кришку',/^Кришка/]];
+const STEPS={tuck:TS,rev:TS,sleeve:WS,
+ fefco:[...WS,['Загніть малі клапани дна',/нижній [24]/],['Закрийте великі клапани дна',/нижній [13]/],['Загніть малі верхні клапани',/верхній [24]/],['Закрийте великі верхні клапани',/верхній [13]/]],
+ tray:[['Підніміть бокові стінки',/^(Ліва|Права)/],['Загніть замки всередину',/^Замок/],['Підніміть передню й задню стінки',/^(Задня|Передня)/]],
+ lid:[['Підніміть передню й задню стінки',/^(Задня|Передня)/],['Загніть кутові клапани',/^Кутовий/],['Підніміть бокові стінки',/^Бокова/],['Заправте подвійні стінки всередину',/^(Загин|Внутрішня)/],['Загніть клапани кришки',/кришки/],['Закрийте кришку',/^Кришка$/]]};
+let ST=WS,lastTpl,raf;
+function stepText(i){$('step').textContent=i?`${tx('Крок')} ${i}/${ST.length}: ${tx(ST[i-1][0])}`:tx('Плоска розгортка')}
+function build(){
+ const t=+$('Th').value||0,[a,b,c]=['L','W','H'].map(i=>Math.min(2000,Math.max(15,+$(i).value||15))+t);
+ P=[];T[$('tpl').value][1](a,b,c);B=bounds();
+ const tpl=$('tpl').value;ST=STEPS[tpl];P.forEach(p=>p.st=ST.findIndex(v=>v[1].test(p.n)));
+ $('fold').max=ST.length;if(tpl!=lastTpl){$('fold').value=ST.length;lastTpl=tpl}
+ face=Math.min(face,P.length-1);
+ items.forEach(it=>it.f=Math.min(it.f,P.length-1));
+ $('info').textContent=`${tx('Аркуш')}: ${Math.ceil(B.w-10)} × ${Math.ceil(B.h-10)} ${tx('мм')}`;
+ refresh();
+}
+for(const k in T)$('tpl').add(new Option(T[k][0],k));
+['tpl','L','W','H','Th'].forEach(i=>$(i).onchange=build);
+$('col').oninput=refresh;
+$('fold').oninput=$('open').oninput=shape;
+function go(to,from=+$('fold').value){cancelAnimationFrame(raf);$('open').value=0;const t0=performance.now(),ms=Math.abs(to-from)*900||1;
+ (function tick(n){const k=Math.max(0,Math.min(1,(n-t0)/ms));$('fold').value=from+(to-from)*k;shape();if(k<1)raf=requestAnimationFrame(tick)})(t0)}
+$('play').onclick=()=>go(ST.length,0);
+$('prev').onclick=()=>go(Math.max(0,Math.ceil($('fold').value-.005)-1));
+$('next').onclick=()=>go(Math.min(ST.length,Math.floor(+$('fold').value+.005)+1));
+
+let face=0,spot={u:.5,v:.5},drag=null,tap=0;
+function view(v){$('stage').dataset.v=v;for(const n of[3,2])$('t'+n).setAttribute('aria-pressed',n==v);if(v==2)draw()}
+$('t3').onclick=()=>view(3);$('t2').onclick=()=>view(2);
+function panel(){const it=items[sel];$('ed').hidden=!it;$('fname').textContent=tx(P[face].n);
+ if(it){$('txt').hidden=$('icol').hidden=!!it.img;$('txt').value=it.t||'';$('size').value=it.s;$('icol').value=it.c||'#000000'}}
+function push(o){const n={id:++uid,f:face,...spot,r:0,...o};n.s=Math.max(6,Math.round(pos(n).w*(o.img?.5:.12)));items.push(n);sel=items.length-1;view(2);refresh();later()}
+const addText=()=>push({t:'Kartonka',c:'#17231f'});
+function addImage(f){if(!f?.type.startsWith('image/'))return;const r=new FileReader();
+ r.onload=()=>{const img=new Image();img.onload=()=>push({img,k:img.height/img.width||1});img.src=r.result};r.readAsDataURL(f)}
+const remove=()=>{items.splice(sel,1);sel=null;refresh()};
+$('addT').onclick=()=>{addText();$('txt').select()};
+$('addI').onclick=()=>$('file').click();
+$('file').onchange=e=>{addImage(e.target.files[0]);e.target.value=''};
+$('txt').oninput=e=>{items[sel].t=e.target.value;refresh()};
+$('size').oninput=e=>{items[sel].s=+e.target.value;refresh()};
+$('icol').oninput=e=>{items[sel].c=e.target.value;refresh()};
+$('rot').onclick=()=>{items[sel].r=(items[sel].r+90)%360;refresh()};
+$('del').onclick=remove;
+const at=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform($('v2').firstChild.getScreenCTM().inverse());
+function aim(e){const f=e.target.dataset?.f;if(f==null)return;face=+f;const p=at(e),q=pos({f:face,u:0,v:0});spot={u:(p.x-q.X)/q.w,v:(p.y-q.Y)/q.h};return true}
+$('v2').onpointerdown=e=>{e.preventDefault();document.activeElement.blur();const i=e.target.dataset.i;
+ if(i!=null){sel=+i;face=items[sel].f;const p=at(e),q=pos(items[sel]);drag={dx:q.x-p.x,dy:q.y-p.y}}
+ else{sel=null;if(aim(e)){if(e.timeStamp-tap<350){tap=0;addText();return}tap=e.timeStamp}}
+ panel();draw()};
+addEventListener('pointermove',e=>{if(!drag)return;const p=at(e),it=items[sel],q=pos(it);it.u=(p.x+drag.dx-q.X)/q.w;it.v=(p.y+drag.dy-q.Y)/q.h;draw()});
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>{if(drag){drag=null;refresh()}});
+$('v2').ondragover=e=>e.preventDefault();
+$('v2').ondrop=e=>{e.preventDefault();aim(e);addImage(e.dataTransfer.files[0])};
+addEventListener('paste',e=>addImage(e.clipboardData.files[0]));
+addEventListener('keydown',e=>{if((e.key=='Delete'||e.key=='Backspace')&&items[sel]&&!/INPUT|SELECT/.test(e.target.tagName))remove()});
+document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{$('col').value=b.dataset.c;refresh()});
+const fingers=new Map;
+$('v3').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e)};
+$('v3').onlostpointercapture=e=>fingers.delete(e.pointerId);
+$('v3').onpointermove=e=>{const p=fingers.get(e.pointerId);if(!p||!piv)return;
+ if(fingers.size>1){const q=[...fingers.values()].find(v=>v!==p),dist=v=>Math.hypot(v.clientX-q.clientX,v.clientY-q.clientY);
+  zoom=Math.max(.4,Math.min(3,zoom*dist(p)/(dist(e)||1)));shape()}
+ else{piv.rotation.y+=(e.clientX-p.clientX)*.01;piv.rotation.x+=(e.clientY-p.clientY)*.01}
+ fingers.set(e.pointerId,e)};
+$('v3').addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(3,zoom*(e.deltaY>0?1.1:.9)));shape()},{passive:false});
+
+function save(data,ext,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));
+ a.download=`kartonka-${$('tpl').value}-${$('L').value}x${$('W').value}x${$('H').value}.${ext}`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('xs').onclick=()=>save(svg(),'svg','image/svg+xml');
+$('xd').onclick=()=>{const{cut,crease}=lines();
+ const f=(a,n,c)=>a.map(s=>`0\nLINE\n8\n${n}\n62\n${c}\n10\n${s[0]}\n20\n${-s[1]}\n11\n${s[2]}\n21\n${-s[3]}\n`).join('');
+ save('0\nSECTION\n2\nENTITIES\n'+f(cut,'CUT',1)+f(crease,'CREASE',5)+'0\nENDSEC\n0\nEOF\n','dxf','application/dxf')};
+$('xp').onclick=()=>{
+ const S=72/25.4,{x,y,w,h}=B,W=w*S,H=h*S,cv=paint(4000),jpg=atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),{cut,crease}=lines();
+ const L=a=>a.map(s=>`${s[0]} ${s[1]} m ${s[2]} ${s[3]} l S`).join('\n');
+ const c=`q ${W} 0 0 ${H} 0 0 cm /I Do Q\n${S} 0 0 ${-S} ${-x*S} ${(h+y)*S} cm .25 w\n.89 0 .1 RG\n${L(cut)}\n0 .39 1 RG [3 2] 0 d\n${L(crease)}`;
+ const o=['<</Type/Catalog/Pages 2 0 R>>','<</Type/Pages/Kids[3 0 R]/Count 1>>',
+  `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Contents 4 0 R/Resources<</XObject<</I 5 0 R>>>>>>`,
+  `<</Length ${c.length}>>stream\n${c}\nendstream`,
+  `<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>stream\n${jpg}\nendstream`];
+ let d='%PDF-1.4\n';const off=o.map((s,i)=>{const n=d.length;d+=`${i+1} 0 obj\n${s}\nendobj\n`;return n});
+ const xr=d.length;
+ d+=`xref\n0 6\n0000000000 65535 f \n${off.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`;
+ save(Uint8Array.from(d,ch=>ch.charCodeAt(0)),'pdf','application/pdf');
+};
+const SZ={'Поштові':['120 100 60 m','155 114 97 m','200 150 90 m','226 165 47 m','225 164 97 m','240 170 90 m','232 192 162 f','240 200 160 f','232 232 202 f','311 231 44 m','326 235 47 m','332 232 92 f','340 240 100 f','332 232 142 f','392 232 202 f','392 332 277 f','393 343 276 f','535 380 75 m','592 342 277 f','462 392 412 f','470 400 430 f','490 490 460 f','692 392 412 f'],
+'Типові':['92 52 40 m Візитки','40 40 120 t Косметика','100 100 100 t Куб','110 110 110 t Чашка','90 90 320 r Пляшка','150 150 100 m Подарунок','305 215 50 m Папір А4','310 310 40 m Піца 30 см','330 200 120 m Взуття','300 300 300 f Куб','400 300 300 f Переїзд','600 400 400 f Переїзд']};
+const PR=[];
+for(const g in SZ){const og=document.createElement('optgroup');og.dataset.g=g;$('np').append(og);
+ for(const row of SZ[g]){const[l,w,h,k,...n]=row.split(' ');og.append(new Option('',PR.push({l,w,h,k,n:n.join(' ')})-1))}}
+$('np').onchange=()=>{const p=PR[$('np').value];if(!p)return;$('L').value=p.l;$('W').value=p.w;$('H').value=p.h;
+ $('tpl').value={f:'fefco',m:'lid',t:'tuck',r:'rev'}[p.k];$('Th').value={f:3,m:1.5}[p.k]||.5;$('fold').value=100;$('open').value=0;zoom=1;build()};
+for(const k of['tpl','L','W','H'])$(k).addEventListener('change',()=>$('np').value='');
+const KEYS=['np','tpl','L','W','H','Th','col'],hist=[];let uid=0;
+function commit(){const v=KEYS.map(i=>$(i).value),k=JSON.stringify([v,items.map(({img,...r})=>r)]);
+ if(hist.at(-1)?.k!==k)hist.push({k,v,it:items.map(o=>({...o}))});if(hist.length>60)hist.shift();$('undo').disabled=hist.length<2}
+function undo(){commit();if(hist.length<2)return;hist.pop();const h=hist.at(-1);
+ KEYS.forEach((id,i)=>$(id).value=h.v[i]);items=h.it.map(o=>({...o}));sel=null;build();$('undo').disabled=hist.length<2}
+const later=()=>setTimeout(commit);
+for(const ev of['change','click','pointerup'])addEventListener(ev,later);
+addEventListener('keyup',e=>{if(e.target.tagName!='INPUT')later()});
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.code=='KeyZ'&&e.target.type!='text'){e.preventDefault();undo()}});
+$('undo').onclick=undo;
+const EN=Object.fromEntries('Конструктор розгорток упаковки=Packaging dieline generator|Зберегти=Save|Готові розміри=Ready sizes|Поштові=Postal|Типові=Common|Візитки=Business cards|Косметика=Cosmetics|Куб=Cube|Чашка=Mug|Пляшка=Bottle|Подарунок=Gift|Папір А4=A4 paper|Піца 30 см=Pizza 30 cm|Взуття=Shoes|Переїзд=Moving|Свої розміри=Custom size|Шаблон=Template|Довжина=Length|Ширина=Width|Висота=Height|Картон=Board|Внутрішні розміри й товщина картону, мм=Inner size and board thickness, mm|Колір=Color|Червоні лінії — різ, сині пунктирні — біговка. Експорт 1:1.=Red: cut. Blue dashed: crease. Export at 1:1.|Розгортка=Dieline|+ Текст=+ Text|+ Зображення=+ Image|Видалити=Delete|Натисніть грань, щоб вибрати. Двічі — напис. Фото можна перетягнути сюди.=Tap a panel to select it, tap twice to add text. You can drop an image here.|Складання=Fold|Відкрити кришку=Open lid|Показати складання=Play folding|Розгортка коробки онлайн за вашими розмірами. Перед тиражем виріжте пробний зразок. Дані не залишають ваш браузер.=Online box dielines from your own dimensions. Cut a test sample before production. Your data stays in your browser.|Аркуш=Sheet|мм=mm|самозбірна=self-locking|Пенал, клапани з одного боку=Straight tuck end|Пенал, реверсивні клапани=Reverse tuck end|Транспортна коробка FEFCO 0201=Shipping box FEFCO 0201|Лоток самозбірний=Self-locking tray|Самозбірна з кришкою (тип 0427)=Mailer box (0427 style)|Шубер (обичайка)=Sleeve|Передня=Front|Задня=Back|Бік правий=Right side|Бік лівий=Left side|Клейовий клапан=Glue flap|Кришка=Lid|Дно=Bottom|язичок=tongue|Пиловий клапан=Dust flap|Задня стінка=Back wall|Передня стінка=Front wall|Ліва стінка=Left wall|Права стінка=Right wall|Замок=Lock tab|Кутовий клапан=Corner flap|Бокова стінка=Side wall|Загин=Fold-over|Внутрішня стінка=Inner wall|Клапан кришки=Lid tuck|Бік кришки=Lid side|Клапан верхній=Top flap|Клапан нижній=Bottom flap|Пиловий клапан дна=Bottom dust flap|Відмінити=Undo|Крок=Step|Плоска розгортка=Flat blank|Зведіть стінки=Raise the walls|Приклейте клейовий клапан=Glue the side seam|Загніть пилові клапани дна=Fold in the bottom dust flaps|Закрийте дно=Close the bottom|Загніть верхні пилові клапани=Fold in the top dust flaps|Закрийте кришку=Close the lid|Загніть малі клапани дна=Fold in the small bottom flaps|Закрийте великі клапани дна=Close the large bottom flaps|Загніть малі верхні клапани=Fold in the small top flaps|Закрийте великі верхні клапани=Close the large top flaps|Підніміть бокові стінки=Raise the side walls|Загніть замки всередину=Fold the lock tabs in|Підніміть передню й задню стінки=Raise the front and back walls|Загніть кутові клапани=Fold in the corner flaps|Заправте подвійні стінки всередину=Fold the double walls inward|Загніть клапани кришки=Fold the lid flaps|Про сайт=About|Kartonka — безкоштовний онлайн-конструктор упаковки. Він будує розгортку коробки за вашими розмірами, показує складання в 3D, дає додати написи й зображення та зберегти SVG, PDF або DXF.=Kartonka is a free online packaging designer. It builds a box dieline from your dimensions, shows 3D folding, lets you add text and images, and saves SVG, PDF or DXF.|Усе працює у вашому браузері: файли та зображення нікуди не надсилаються.=Everything runs in your browser: your files and images are never uploaded.|Ліцензія=License|Репозиторій на GitHub=Source code on GitHub|Готово=Done'.split('|').map(p=>p.split('=')));
+let lang;try{lang=localStorage.lang}catch{}
+lang=new URLSearchParams(location.search).get('lang')||lang||'uk';
+const tx=s=>lang!='en'?s:EN[s]??s.replace(/Клапан верхній|Клапан нижній|Кришка|Дно|язичок/g,m=>EN[m]);
+function setLang(l){lang=l;const en=l=='en';document.documentElement.lang=l;$('lang').textContent=en?'UA':'EN';
+ document.title=en?'Kartonka — online box dieline generator: SVG, PDF, DXF':'Kartonka — онлайн конструктор упаковки: розгортка коробки в SVG, PDF, DXF';
+ document.querySelector('meta[name=description]').content=en?'Free box template maker: enter dimensions, get a dieline, preview 3D folding, add logo and text, download SVG, PDF or DXF.':'Безкоштовний конструктор коробок: введіть розміри, отримайте розгортку, перегляньте 3D-складання, додайте логотип і текст, збережіть SVG, PDF або DXF.';
+ document.querySelector('link[rel=canonical]').href='https://slovjinika.github.io/kartonka/'+(en?'?lang=en':'');
+ document.querySelectorAll('[data-t]').forEach(e=>{e.dataset.t||=e.textContent;e.textContent=tx(e.dataset.t)});
+ [...$('tpl').options].forEach(o=>o.text=tx(T[o.value][0]));
+ $('np').querySelectorAll('optgroup').forEach(o=>o.label=tx(o.dataset.g));
+ [...$('np').options].slice(1).forEach(o=>{const p=PR[o.value];o.text=(p.n?tx(p.n)+', ':'')+`${p.l} × ${p.w} × ${p.h} ${tx('мм')}`});
+ try{localStorage.lang=l}catch{}
+ build()}
+$('lang').onclick=()=>setLang(lang=='en'?'uk':'en');
+$('abt').onclick=()=>$('about').showModal();
+$('about').onclick=e=>{if(e.target==$('about'))$('about').close()};
+setLang(lang);commit();ren&&loop();
+</script>
+</body>
+</html>
